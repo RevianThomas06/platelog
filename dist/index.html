@@ -1,0 +1,206 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#14263a"><title>PlateLog · Parking checkpoint desk</title><style>
+:root{--bg:#edf2f6;--ink:#162b40;--sub:#435970;--blue:#1e476d;--line:#cbd7e4;--accent:#f9df81;--soft:#e7f0f8;color:var(--ink);background:var(--bg);font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#14263a;color:#f1f6fb}.bar,main{max-width:1180px;margin:auto;padding:16px 24px}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:1.17rem;font-weight:850;display:flex;align-items:center;gap:10px}.sig{background:var(--accent);color:#192a38;font-weight:900;border-radius:6px;font-size:.77rem;padding:8px}.badge{border:1px solid #778da4;border-radius:25px;padding:5px 10px;font-size:.76rem;white-space:nowrap}main{padding-top:30px;padding-bottom:40px}h1{font-size:clamp(2.05rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.06;margin:0 0 9px}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:0 0 6px}p{line-height:1.5;margin:6px 0}.text,.muted{color:var(--sub)}.fine{font-size:.85rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.lead p{max-width:670px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.kpi,.card{background:#fff;border:1px solid var(--line);border-radius:13px;min-width:0;padding:16px}.kpi b{display:block;font-size:1.65rem}.kpi span{display:block;color:var(--sub);font-size:.84rem}.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.24fr);gap:14px;align-items:start}.inner{display:grid;gap:14px}.controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,input,select{font:inherit}button,.upload{cursor:pointer;background:white;border:1px solid #acbfd3;border-radius:8px;padding:8px 11px;color:#143958;font-weight:700;display:inline-block}.primary,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}button:hover:not(.primary){background:#e3edf6;color:#102e47}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #aa6a00;outline-offset:2px}label{display:block;font-size:.88rem;font-weight:710;margin:9px 0 5px}input:not([type=file]):not([type=range]),select{padding:9px 10px;background:#f5f8fb;border:1px solid #aabdd1;border-radius:8px;width:100%;color:var(--ink)}input[type=file]{display:block;max-width:100%;font-size:.85rem}canvas{display:block;width:100%;height:auto;border-radius:9px;background:#1b2b40;margin:12px 0 7px}.notice{min-height:22px;margin:8px 0 0;font-size:.87rem;color:#1b4d3d}.notice[data-tone=warn]{color:#683b0b}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tabBar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.86rem}thead{background:#edf3f9;text-align:left}th,td{padding:9px 8px;border-bottom:1px solid #dce5ee}.id{font-family:ui-monospace,monospace;letter-spacing:.04em;font-weight:720}.chip{font-size:.77rem;font-weight:720;padding:3px 6px;border-radius:5px;background:#e3eefb;color:#264e71}.chip.warn{background:#ffedd0;color:#6b3e0e}.listing{display:grid;gap:8px}.issue{padding:10px 11px;border:1px solid #dedad1;background:#fffbf2;border-radius:8px}.empty{padding:13px 8px;color:var(--sub)}details{margin:9px 0}summary{cursor:pointer;color:var(--blue);font-size:.9rem;font-weight:700}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sliders input{max-width:100%}footer{font-size:.82rem;color:var(--sub);margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}@media(max-width:780px){.grid,.lead{display:block}.inner{margin-top:13px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}main,.bar{padding-left:13px;padding-right:13px}.card{padding:13px}}
+</style></head><body><header><div class=bar><div class=logo><span class=sig aria-hidden=true>PL</span>PlateLog</div><span class=badge>Fictional plates only · Local demo</span></div></header>
+<main><div class=lead><div><h1>Parking checkpoint desk</h1><p class=text>Read a cropped plate photo, confirm the result, and reconcile entries and exits. The dashboard shows recorded events at two fictional checkpoints, not live vehicle locations.</p></div><button type=button id=reset>Reset demo data</button></div>
+<div id=kpis class=kpis aria-label="Parking summary"></div><div class=grid>
+<section class=card><h2>Read and confirm a plate</h2><p class="muted fine">Try a sample, or crop a high-contrast test photo to a single row of characters. This demo only saves fictional ZZ plates.</p>
+<div class=controls><button type=button id=clean>Clear sample</button><button type=button id=difficult>Glare sample</button></div>
+<label for=photo>Take or choose a test photo</label><input id=photo type=file accept="image/*" capture=environment>
+<canvas id=image width=720 height=210 aria-label="Plate image and crop preview"></canvas>
+<details id=crop><summary>Adjust crop</summary><div class=sliders><div><label for=side>Side margins</label><input type=range id=side min=0 max=30 value=5></div><div><label for=top>Top margin</label><input type=range id=top min=0 max=70 value=22></div><div><label for=bottom>Bottom margin</label><input type=range id=bottom min=0 max=70 value=22></div></div></details>
+<button type=button id=read class=primary>Read plate</button><p class=notice id=ocr role=status aria-live=polite></p>
+<form id=add><label for=plate>Confirmed fictional plate</label><input id=plate required maxlength=16 placeholder="ZZ 00 AA 1234" autocapitalize=characters autocomplete=off>
+<div class=twocol><div><label for=gate>Checkpoint</label><select id=gate><option>North Gate</option><option>South Gate</option></select></div><div><label for=direction>Direction</label><select id=direction><option value=ENTRY>Entry</option><option value=EXIT>Exit</option></select></div></div>
+<div class=controls><button type=submit class=primary>Confirm and log event</button></div><p id=post class=notice role=status aria-live=polite></p></form></section>
+<div class=inner><section class=card><h2>Checkpoint activity</h2><div class=tabBar id=tabs aria-label="Activity views"></div><label for=filter>Find a fictional plate</label><input id=filter placeholder="e.g. ZZ01AB1234" autocomplete=off><div id=body aria-live=polite></div><div class=controls><button type=button id=csv>Export event CSV</button></div></section>
+<section class=card><h2>Exceptions to review</h2><p class="muted fine">An old open entry is a prompt to check the log, not proof a vehicle stayed.</p><div id=issues class=listing></div></section></div></div>
+<footer>Images are processed in memory and not saved or uploaded. Confirmed events are stored in this browser; there is no owner lookup, GPS tracking, camera feed, or cross-device sync.</footer></main><script>(function(g){
+"use strict";
+const keys=["North Gate","South Gate"];
+const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const plate=s=>String(s??"").toUpperCase().replace(/[ -]/g,"").trim();
+const isDemo=s=>/^ZZ\d{2}[A-Z]{2}\d{4}$/.test(plate(s));
+const shown=s=>s.replace(/^(ZZ\d{2})([A-Z]{2})(\d{4})$/,"$1 $2 $3");
+function validate(e){
+ if(!e||!isDemo(e.plate))throw Error("The demo only accepts fictional ZZ plates in the format ZZ 00 AA 1234.");
+ if(!keys.includes(e.gate)||!["ENTRY","EXIT"].includes(e.direction))throw Error("Choose a checkpoint and a direction.");
+ const time=Number(e.time);if(!Number.isFinite(time)||time<1)throw Error("The event time is invalid.");
+ return {plate:plate(e.plate),gate:e.gate,direction:e.direction,time,method:e.method==="ocr"?"ocr":"manual"};
+}
+function register(items,draft){
+ const e=validate(draft);
+ if(items.length>=1000)throw Error("The local log is full. Export it before starting a new one.");
+ if(items.some(x=>x.plate===e.plate&&x.gate===e.gate&&x.direction===e.direction&&Math.abs(e.time-x.time)<=90_000))return {items,duplicate:true};
+ return {items:[...items,e],duplicate:false};
+}
+function reconcile(items,now=Date.now(),dwellLimit=6*60*60_000){
+ const chronological=[...items].sort((a,b)=>a.time-b.time), parked=new Map(), sessions=[], exceptions=[], latest=new Map();
+ for(const e of chronological){
+  latest.set(e.plate,e);
+  const entry=parked.get(e.plate);
+  if(e.direction==="ENTRY"){
+   if(entry)exceptions.push({plate:e.plate,type:"Repeated entry",time:e.time,gate:e.gate,details:"An earlier entry is still open."});
+   else parked.set(e.plate,e);
+  }else{
+   if(!entry)exceptions.push({plate:e.plate,type:"Exit without entry",time:e.time,gate:e.gate,details:"No open entry matches this exit."});
+   else {sessions.push({plate:e.plate,entry,exit:e,mins:(e.time-entry.time)/60_000});parked.delete(e.plate);}
+  }
+ }
+ for(const [p,e] of parked)if(now-e.time>=dwellLimit)exceptions.push({plate:p,type:"Long stay / check exit",time:e.time,gate:e.gate,details:"Open longer than the configured threshold; confirm before treating this as a missed exit."});
+ const a=sessions.map(x=>x.mins).sort((x,y)=>x-y),i=Math.floor(a.length/2);
+ return {parked,sessions,exceptions,latest,median:a.length?(a.length%2?a[i]:(a[i-1]+a[i])/2):null};
+}
+function demo(now=Date.now()){
+ const m=60_000,d=(p,g,x,k)=>validate({plate:p,gate:g,direction:x,time:now-k*m});
+ return [d("ZZ01AB1234",keys[0],"ENTRY",480),d("ZZ02CD2468",keys[0],"ENTRY",165),d("ZZ02CD2468",keys[1],"EXIT",103),d("ZZ03EF9753",keys[1],"EXIT",76),d("ZZ04GH0182",keys[0],"ENTRY",32),d("ZZ05JK6719",keys[1],"ENTRY",19)];
+}
+function csv(items){
+ return "plate,checkpoint,direction,observed_at,read_method\n"+[...items].sort((a,b)=>b.time-a.time).map(e=>[e.plate,e.gate,e.direction,new Date(e.time).toISOString(),e.method].join(",")).join("\n")+"\n";
+}
+function bounds(bitmap,w,h,x0=0,x1=w){
+ let left=x1,right=x0-1,top=h,bottom=-1;
+ for(let y=0;y<h;y++)for(let x=x0;x<x1;x++)if(bitmap[y*w+x]){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=y;}
+ return right<left?null:{left,right,top,bottom};
+}
+function shape(data,w,b){
+ const W=14,H=20,res=new Uint8Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const X=b.left+Math.min(b.right-b.left,Math.floor((x+.5)*(b.right-b.left+1)/W)),Y=b.top+Math.min(b.bottom-b.top,Math.floor((y+.5)*(b.bottom-b.top+1)/H));
+  res[y*W+x]=data[Y*w+X];
+ }
+ return res;
+}
+function recognize(data,w,h,templates){
+ if(w<20||h<12)return {text:"",score:0};
+ let groups=[],start=-1;
+ for(let x=0;x<=w;x++){
+  let count=0;if(x<w)for(let y=0;y<h;y++)count+=data[y*w+x];
+  if(count>1&&start<0)start=x;
+  if(count<=1&&start>=0){if(x-start>1)groups.push([start,x]);start=-1;}
+ }
+ groups=groups.map(([l,r])=>bounds(data,w,h,l,r)).filter(b=>b&&b.bottom-b.top>=h*.23);
+ if(groups.length!==10)return {text:"",score:0,count:groups.length};
+ let text="",sum=0,margin=0;
+ for(let j=0;j<groups.length;j++){
+  const b=groups[j],actual=shape(data,w,b),match=[];
+  for(const c of j===2||j===3||j>=6?chars.slice(26):chars.slice(0,26)){
+   if(!templates[c])continue; let best=1;
+   for(const pattern of templates[c]){let mismatches=0;for(let i=0;i<actual.length;i++)mismatches+=actual[i]!==pattern[i];best=Math.min(best,mismatches/actual.length);}
+   match.push({c,best});
+  }
+  match.sort((a,b)=>a.best-b.best);if(!match.length)return {text:"",score:0};
+  text+=match[0].c;sum+=match[0].best;margin+=(match[1]?.best??1)-match[0].best;
+ }
+ return {text,score:Math.round((1-sum/groups.length)*100),margin:margin/groups.length,count:groups.length};
+}
+const api={keys,chars,plate,isDemo,shown,validate,register,reconcile,demo,csv,bounds,shape,recognize};
+if(typeof module==="object"&&module.exports)module.exports=api;else g.PlateLog=api;
+})(globalThis);</script><script>(()=>{
+"use strict";
+const P=PlateLog,$=id=>document.getElementById(id), key="platelog.demo.v1";
+const mk=(t,s,c)=>{const x=document.createElement(t);if(s!=null)x.textContent=s;if(c)x.className=c;return x;};
+let items=P.demo(), which="Recent events",method="manual",guess="", imageReady=true,storage=true;
+try{let raw=localStorage.getItem(key);if(raw){const a=JSON.parse(raw);if(Array.isArray(a)&&a.length<=1000)items=a.map(P.validate);}}catch(e){storage=false;}
+const say=(id,s,warn=false)=>{$(id).textContent=s;$(id).dataset.tone=warn?"warn":"good";};
+function save(next){
+ if(storage){try{localStorage.setItem(key,JSON.stringify(next));}catch(e){throw Error("Browser storage is full or unavailable. No event was saved.");}}
+ items=next; render();
+}
+const raw=document.createElement("canvas");raw.width=720;raw.height=210;
+const rc=raw.getContext("2d",{willReadFrequently:true}),sc=$("image").getContext("2d");
+const W=raw.width,H=raw.height;
+function sample(hard){
+ rc.fillStyle="#172b3d";rc.fillRect(0,0,W,H);rc.fillStyle="#f8ead0";rc.fillRect(26,16,668,178);
+ rc.textAlign="center";rc.textBaseline="middle";rc.font="800 88px Arial";rc.fillStyle="#142332";
+ const str=hard?"ZZ09PQ8052":"ZZ08LM4826";[...str].forEach((c,i)=>rc.fillText(c,76+63*i,107));
+ if(hard){rc.fillStyle="#f8ead0";rc.fillRect(262,63,95,89);rc.globalAlpha=.55;rc.fillStyle="#fff7ca";rc.fillRect(430,47,92,109);rc.globalAlpha=1;}
+ $("side").value=5;$("top").value=22;$("bottom").value=22;
+ clearGuess();imageReady=true;paint();
+}
+function clearGuess(){guess="";method="manual";$("plate").value="";say("ocr","Image ready. Select Read plate to review the result.");}
+function crop(){
+ const x=Math.round(W*Number($("side").value)/100), y=Math.round(H*Number($("top").value)/100);
+ return [x,y,W-x*2,H-y-Math.round(H*Number($("bottom").value)/100)];
+}
+function paint(){
+ sc.drawImage(raw,0,0);const [x,y,w,h]=crop();
+ if(h>=12){sc.strokeStyle="#1b6892";sc.lineWidth=2;sc.setLineDash([9,6]);sc.strokeRect(x,y,w,h);sc.setLineDash([]);}
+}
+function mask(dat,w,h){
+ const gray=new Uint8Array(w*h), bins=new Uint32Array(256);
+ for(let i=0;i<gray.length;i++){const k=i*4,v=(dat[k]*77+dat[k+1]*150+dat[k+2]*29)>>8;gray[i]=v;bins[v]++;}
+ let num=gray.length,all=0,sum=0,count=0,best=-1,cut=128;
+ for(let i=0;i<256;i++)all+=bins[i]*i;
+ for(let i=0;i<256;i++){count+=bins[i];sum+=bins[i]*i;if(!count||count===num)continue;const d=sum/count-(all-sum)/(num-count),score=count*(num-count)*d*d;if(score>best){best=score;cut=i;}}
+ return gray.map(v=>v<=cut?1:0);
+}
+const templates={};
+function build(){
+ const cn=document.createElement("canvas");cn.width=160;cn.height=130;
+ const ctx=cn.getContext("2d",{willReadFrequently:true});
+ for(const ch of P.chars){
+  templates[ch]=[];
+  for(const f of ["800 88px Arial","700 88px Arial","700 88px monospace"]){
+   ctx.fillStyle="#fff";ctx.fillRect(0,0,160,130);ctx.fillStyle="#000";ctx.font=f;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(ch,80,65);
+   const m=mask(ctx.getImageData(0,0,160,130).data,160,130),b=P.bounds(m,160,130);if(b)templates[ch].push(P.shape(m,160,b));
+  }
+ }
+}
+function read(){
+ if(!imageReady)return;
+ if(!Object.keys(templates).length)build();
+ const [x,y,w,h]=crop();if(w<20||h<22){say("ocr","The crop is too small. Open Adjust crop and include the whole plate.",true);return;}
+ const bits=mask(rc.getImageData(x,y,w,h).data,w,h),r=P.recognize(bits,w,h,templates);
+ if(!r.text||r.score<74||r.margin<.035||!P.isDemo(r.text)){
+  guess="";method="manual";$("plate").value="";say("ocr","Needs manual review. The reader couldn't reliably identify a fictional plate. Adjust the crop, retake the test photo, or type the confirmed plate.",true);return;
+ }
+ guess=r.text;method="ocr";$("plate").value=P.shown(guess);say("ocr","Suggested: "+P.shown(guess)+" · Shape match "+r.score+"%. Confirm every character before logging.");
+}
+function loadPhoto(f){
+ if(!f)return;if(!f.type.startsWith("image/")||f.size>12*1024*1024){say("ocr","Choose an image under 12 MB.",true);return;}
+ const u=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{try{
+  const scale=Math.min(W/img.width,H/img.height),w=img.width*scale,h=img.height*scale;
+  rc.fillStyle="#fafafa";rc.fillRect(0,0,W,H);rc.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+  $("side").value=5;$("top").value=5;$("bottom").value=5;imageReady=true;clearGuess();paint();$("crop").open=true;
+ }finally{URL.revokeObjectURL(u);}};
+ img.onerror=()=>{URL.revokeObjectURL(u);say("ocr","This image couldn't be opened. Try a JPEG or PNG.",true);};img.src=u;
+}
+function human(t){return new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});}
+function duration(v){if(v===null)return "—";if(v<60)return Math.round(v)+" min";return Math.floor(v/60)+"h "+Math.floor(v%60)+"m";}
+function grid(headers,rows){
+ if(!rows.length)return mk("p","No matching records.","empty");
+ const wrap=mk("div",null,"tablebox"),t=mk("table"),thead=mk("thead"),tr=mk("tr"),body=mk("tbody");
+ headers.forEach(x=>{const th=mk("th",x);th.scope="col";tr.append(th);});thead.append(tr);
+ for(const row of rows){const tr=mk("tr");row.forEach((x,i)=>tr.append(mk("td",x,i===0?"id":null)));body.append(tr);}
+ t.append(thead,body);wrap.append(t);return wrap;
+}
+function render(){
+ const now=Date.now(), result=P.reconcile(items,now), filter=P.plate($("filter").value);
+ const matches=p=>p.includes(filter);
+ $("kpis").replaceChildren();
+ for(const [l,v] of [["Currently logged inside",result.parked.size],["Completed visits",result.sessions.length],["Median completed stay",duration(result.median)],["Exceptions to review",result.exceptions.length]]){
+  const el=mk("div",null,"kpi");el.append(mk("b",v),mk("span",l));$("kpis").append(el);
+ }
+ $("tabs").replaceChildren();for(const label of ["Recent events","Inside now","Completed visits"]){
+  const b=mk("button",label);b.type="button";b.setAttribute("aria-pressed",String(which===label));b.onclick=()=>{which=label;render();};$("tabs").append(b);
+ }
+ let table;if(which==="Inside now")table=grid(["Plate","Entry gate","Time inside"],[...result.parked.values()].filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60_000)]));
+ else if(which==="Completed visits")table=grid(["Plate","Entry","Exit","Stay"],result.sessions.filter(e=>matches(e.plate)).slice(-12).reverse().map(e=>[P.shown(e.plate),human(e.entry.time),human(e.exit.time),duration(e.mins)]));
+ else table=grid(["Plate","Event","Checkpoint","Time"],[...items].sort((a,b)=>b.time-a.time).filter(e=>matches(e.plate)).slice(0,12).map(e=>[P.shown(e.plate),e.direction==="ENTRY"?"Entry":"Exit",e.gate,human(e.time)]));
+ $("body").replaceChildren(table);
+ const issues=result.exceptions.filter(e=>matches(e.plate)).slice(-9).reverse();
+ $("issues").replaceChildren(...(issues.length?issues.map(e=>{const box=mk("article",null,"issue");box.append(mk("h3",e.type),mk("p",P.shown(e.plate)+" · "+e.gate,"id fine"),mk("p",e.details,"muted fine"));return box;}):[mk("p","No matching exceptions.","empty")]));
+}
+$("clean").onclick=()=>sample(false);$("difficult").onclick=()=>{sample(true);say("ocr","Glare sample loaded. Try Read plate and see how it handles missing characters.");};
+$("read").onclick=read;$("photo").onchange=e=>loadPhoto(e.target.files?.[0]);$("filter").oninput=render;
+for(const id of ["side","top","bottom"])$(id).oninput=()=>{clearGuess();paint();};
+$("add").onsubmit=e=>{e.preventDefault();try{
+ const v=P.plate($("plate").value), r=P.register(items,{plate:v,gate:$("gate").value,direction:$("direction").value,time:Date.now(),method:method==="ocr"&&v===guess?"ocr":"manual"});
+ if(r.duplicate){say("post","Duplicate ignored: same plate, checkpoint and direction within 90 seconds.",true);return;}
+ save(r.items);say("post","Event recorded for "+P.shown(v)+(storage?".":" in this session only; export it before closing."));
+}catch(err){say("post",err.message,true);}};
+$("csv").onclick=()=>{const url=URL.createObjectURL(new Blob([P.csv(items)],{type:"text/csv"}));const a=mk("a");a.href=url;a.download="platelog-demo.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1700);};
+$("reset").onclick=()=>{if(!window.confirm("Replace this browser’s event log with fictional demo records?"))return;try{save(P.demo());$("filter").value="";which="Recent events";sample(false);say("post","Fictional demo restored.");render();}catch(e){say("post",e.message,true);}};
+sample(false);render();
+})();</script></body></html>
