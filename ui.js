@@ -79,22 +79,26 @@ function grid(headers,rows){
  t.append(thead,body);wrap.append(t);return wrap;
 }
 function render(){
- const now=Date.now(), result=P.reconcile(items,now), filter=P.plate($("filter").value);
+ const now=Date.now(), result=P.reviewQueue(items,now,Number($("limit").value)), filter=P.plate($("filter").value);
  const matches=p=>p.includes(filter);
+ $("queueStatus").textContent=result.flagged.length+" open stays at or above the review window";
  $("kpis").replaceChildren();
  for(const [l,v] of [["Currently logged inside",result.parked.size],["Completed visits",result.sessions.length],["Median completed stay",duration(result.median)],["Exceptions to review",result.exceptions.length]]){
   const el=mk("div",null,"kpi");el.append(mk("b",v),mk("span",l));$("kpis").append(el);
  }
- $("tabs").replaceChildren();for(const label of ["Recent events","Inside now","Completed visits"]){
+ $("tabs").replaceChildren();for(const label of ["Recent events","Inside now","Completed visits","Review stays"]){
   const b=mk("button",label);b.type="button";b.setAttribute("aria-pressed",String(which===label));b.onclick=()=>{which=label;render();};$("tabs").append(b);
  }
- let table;if(which==="Inside now")table=grid(["Plate","Entry gate","Time inside"],[...result.parked.values()].filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60_000)]));
+ let table;if(which==="Review stays")table=grid(["Plate","Gate","Open for"],result.flagged.filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60000)]));
+ else if(which==="Inside now")table=grid(["Plate","Entry gate","Time inside"],[...result.parked.values()].filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60_000)]));
  else if(which==="Completed visits")table=grid(["Plate","Entry","Exit","Stay"],result.sessions.filter(e=>matches(e.plate)).slice(-12).reverse().map(e=>[P.shown(e.plate),human(e.entry.time),human(e.exit.time),duration(e.mins)]));
  else table=grid(["Plate","Event","Checkpoint","Time"],[...items].sort((a,b)=>b.time-a.time).filter(e=>matches(e.plate)).slice(0,12).map(e=>[P.shown(e.plate),e.direction==="ENTRY"?"Entry":"Exit",e.gate,human(e.time)]));
  $("body").replaceChildren(table);
  const issues=result.exceptions.filter(e=>matches(e.plate)).slice(-9).reverse();
  $("issues").replaceChildren(...(issues.length?issues.map(e=>{const box=mk("article",null,"issue");box.append(mk("h3",e.type),mk("p",P.shown(e.plate)+" · "+e.gate,"id fine"),mk("p",e.details,"muted fine"));return box;}):[mk("p","No matching exceptions.","empty")]));
 }
+$("limit").onchange=render;
+$("queueLink").onclick=()=>{which="Review stays";$("filter").value="";render();$("filter").focus()};
 $("clean").onclick=()=>sample(false);$("difficult").onclick=()=>{sample(true);say("ocr","Glare sample loaded. Try Read plate and see how it handles missing characters.");};
 $("read").onclick=read;$("photo").onchange=e=>loadPhoto(e.target.files?.[0]);$("filter").oninput=render;
 for(const id of ["side","top","bottom"])$(id).oninput=()=>{clearGuess();paint();};

@@ -77,6 +77,12 @@ function recognize(data,w,h,templates){
  }
  return {text,score:Math.round((1-sum/groups.length)*100),margin:margin/groups.length,count:groups.length};
 }
-const api={keys,chars,plate,isDemo,shown,validate,register,reconcile,demo,csv,bounds,shape,recognize};
+function reviewQueue(items,now,hours){
+ if(!Number.isInteger(hours)||hours<1||hours>48)throw Error("Choose a review window from 1 to 48 hours.");
+ const data=reconcile(items,now,hours*3600000);
+ const flagged=[...data.parked.values()].filter(e=>now-e.time>=hours*3600000).sort((a,b)=>a.time-b.time);
+ return {...data,flagged};
+}
+const api={reviewQueue,keys,chars,plate,isDemo,shown,validate,register,reconcile,demo,csv,bounds,shape,recognize};
 if(typeof module==="object"&&module.exports)module.exports=api;else g.PlateLog=api;
 })(globalThis);

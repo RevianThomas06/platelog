@@ -1,8 +1,33 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#14263a"><title>PlateLog · Parking checkpoint desk</title><style>
 :root{--bg:#edf2f6;--ink:#162b40;--sub:#435970;--blue:#1e476d;--line:#cbd7e4;--accent:#f9df81;--soft:#e7f0f8;color:var(--ink);background:var(--bg);font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#14263a;color:#f1f6fb}.bar,main{max-width:1180px;margin:auto;padding:16px 24px}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:1.17rem;font-weight:850;display:flex;align-items:center;gap:10px}.sig{background:var(--accent);color:#192a38;font-weight:900;border-radius:6px;font-size:.77rem;padding:8px}.badge{border:1px solid #778da4;border-radius:25px;padding:5px 10px;font-size:.76rem;white-space:nowrap}main{padding-top:30px;padding-bottom:40px}h1{font-size:clamp(2.05rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.06;margin:0 0 9px}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:0 0 6px}p{line-height:1.5;margin:6px 0}.text,.muted{color:var(--sub)}.fine{font-size:.85rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.lead p{max-width:670px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.kpi,.card{background:#fff;border:1px solid var(--line);border-radius:13px;min-width:0;padding:16px}.kpi b{display:block;font-size:1.65rem}.kpi span{display:block;color:var(--sub);font-size:.84rem}.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.24fr);gap:14px;align-items:start}.inner{display:grid;gap:14px}.controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,input,select{font:inherit}button,.upload{cursor:pointer;background:white;border:1px solid #acbfd3;border-radius:8px;padding:8px 11px;color:#143958;font-weight:700;display:inline-block}.primary,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}button:hover:not(.primary){background:#e3edf6;color:#102e47}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #aa6a00;outline-offset:2px}label{display:block;font-size:.88rem;font-weight:710;margin:9px 0 5px}input:not([type=file]):not([type=range]),select{padding:9px 10px;background:#f5f8fb;border:1px solid #aabdd1;border-radius:8px;width:100%;color:var(--ink)}input[type=file]{display:block;max-width:100%;font-size:.85rem}canvas{display:block;width:100%;height:auto;border-radius:9px;background:#1b2b40;margin:12px 0 7px}.notice{min-height:22px;margin:8px 0 0;font-size:.87rem;color:#1b4d3d}.notice[data-tone=warn]{color:#683b0b}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tabBar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.86rem}thead{background:#edf3f9;text-align:left}th,td{padding:9px 8px;border-bottom:1px solid #dce5ee}.id{font-family:ui-monospace,monospace;letter-spacing:.04em;font-weight:720}.chip{font-size:.77rem;font-weight:720;padding:3px 6px;border-radius:5px;background:#e3eefb;color:#264e71}.chip.warn{background:#ffedd0;color:#6b3e0e}.listing{display:grid;gap:8px}.issue{padding:10px 11px;border:1px solid #dedad1;background:#fffbf2;border-radius:8px}.empty{padding:13px 8px;color:var(--sub)}details{margin:9px 0}summary{cursor:pointer;color:var(--blue);font-size:.9rem;font-weight:700}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sliders input{max-width:100%}footer{font-size:.82rem;color:var(--sub);margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}@media(max-width:780px){.grid,.lead{display:block}.inner{margin-top:13px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}main,.bar{padding-left:13px;padding-right:13px}.card{padding:13px}}
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{overflow-wrap:anywhere}h1{letter-spacing:-.052em;line-height:1.06}h2,h3,.brand{letter-spacing:-.03em}
+input,select,textarea,button,summary{font-family:inherit;max-width:100%}
+button,summary{transition:background .15s,border-color .15s;cursor:pointer}
+button{min-height:38px}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #c98035;outline-offset:3px}
+table{font-size:14px;font-variant-numeric:tabular-nums}th{font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+td,th{padding:11px 10px}tbody tr:hover{background:#8c99981c}
+.deskArt{position:absolute;right:0;width:32%;height:100%;top:0;pointer-events:none}
+.hero,.intro{position:relative;overflow:hidden}.hero p,.intro p{max-width:65%}
+.meter{height:7px;background:#879b9f38;overflow:hidden;border-radius:8px;margin:14px 0}
+.meter>i{display:block;height:100%;background:var(--signal,#0a745b);border-radius:inherit}
+nav button{font-size:14px}
+@media(max-width:760px){.deskArt{display:none}.hero p,.intro p{max-width:none}.hero,.intro{padding:20px}select,input{min-width:0}header label,.form label{min-width:0;max-width:100%}nav{gap:5px}nav button{font-size:13px}table{font-size:13px}td,th{padding:9px 7px}}
+
+:root{--bg:#eff2f2;--ink:#162637;--line:#d5dce1}header{background:#102639}.lead h1{font-size:clamp(32px,4vw,46px)}
+.review{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#163047;color:white;padding:15px 18px;border-radius:12px;margin-bottom:16px}.review label{margin:0}
+.review select{background:#244760;color:white;border:1px solid #7c95a8;border-radius:7px;padding:8px;width:auto}
+#queueLink{margin-left:auto;background:#ffda7a;color:#172b40;border:0}
+.kpi{border-radius:10px;padding:18px}.kpi b{font-size:30px}.kpi:last-child{background:#fff2d5}.card{padding:20px;border-radius:12px}.tabBar{flex-wrap:wrap}
+@media(max-width:760px){.review{gap:8px}.review button{margin:0!important}.card{padding:14px}}
+.bar{flex-wrap:wrap}.twocol>*,.sliders>*{min-width:0}.sliders input{width:100%}
+@media(max-width:400px){.twocol{grid-template-columns:minmax(0,1fr)}.bar,main{padding:14px}.badge{white-space:normal}.review label{display:flex;flex-wrap:wrap;gap:6px}.badge{padding:4px;font-size:.69rem}}
 </style></head><body><header><div class=bar><div class=logo><span class=sig aria-hidden=true>PL</span>PlateLog</div><span class=badge>Fictional plates only · Local demo</span></div></header>
-<main><div class=lead><div><h1>Parking checkpoint desk</h1><p class=text>Read a cropped plate photo, confirm the result, and reconcile entries and exits. The dashboard shows recorded events at two fictional checkpoints, not live vehicle locations.</p></div><button type=button id=reset>Reset demo data</button></div>
-<div id=kpis class=kpis aria-label="Parking summary"></div><div class=grid>
+<main><div class=lead><div><h1>Checkpoint activity</h1><p class=text>Check fictional plates, reconcile visits and review missing exits across two gates.
+</p></div><button type=button id=reset>Reset demo data</button></div>
+<div class=review><label for="limit">Open stay review</label><select id="limit"><option value="1">1 hour</option><option value="4">4 hours</option><option value="6" selected>6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option></select><span id="queueStatus" role="status"></span><button type="button" id="queueLink">Review stays ↓</button></div><div id=kpis class=kpis aria-label="Parking summary"></div><div class=grid>
 <section class=card><h2>Read and confirm a plate</h2><p class="muted fine">Try a sample, or crop a high-contrast test photo to a single row of characters. This demo only saves fictional ZZ plates.</p>
 <div class=controls><button type=button id=clean>Clear sample</button><button type=button id=difficult>Glare sample</button></div>
 <label for=photo>Take or choose a test photo</label><input id=photo type=file accept="image/*" capture=environment>
@@ -12,7 +37,7 @@
 <form id=add><label for=plate>Confirmed fictional plate</label><input id=plate required maxlength=16 placeholder="ZZ 00 AA 1234" autocapitalize=characters autocomplete=off>
 <div class=twocol><div><label for=gate>Checkpoint</label><select id=gate><option>North Gate</option><option>South Gate</option></select></div><div><label for=direction>Direction</label><select id=direction><option value=ENTRY>Entry</option><option value=EXIT>Exit</option></select></div></div>
 <div class=controls><button type=submit class=primary>Confirm and log event</button></div><p id=post class=notice role=status aria-live=polite></p></form></section>
-<div class=inner><section class=card><h2>Checkpoint activity</h2><div class=tabBar id=tabs aria-label="Activity views"></div><label for=filter>Find a fictional plate</label><input id=filter placeholder="e.g. ZZ01AB1234" autocomplete=off><div id=body aria-live=polite></div><div class=controls><button type=button id=csv>Export event CSV</button></div></section>
+<div class=inner><section class=card><h2>Visit log</h2><div class=tabBar id=tabs aria-label="Activity views"></div><label for=filter>Find a fictional plate</label><input id=filter placeholder="e.g. ZZ01AB1234" autocomplete=off><div id=body aria-live=polite></div><div class=controls><button type=button id=csv>Export event CSV</button></div></section>
 <section class=card><h2>Exceptions to review</h2><p class="muted fine">An old open entry is a prompt to check the log, not proof a vehicle stayed.</p><div id=issues class=listing></div></section></div></div>
 <footer>Images are processed in memory and not saved or uploaded. Confirmed events are stored in this browser; there is no owner lookup, GPS tracking, camera feed, or cross-device sync.</footer></main><script>(function(g){
 "use strict";
@@ -93,9 +118,16 @@ function recognize(data,w,h,templates){
  }
  return {text,score:Math.round((1-sum/groups.length)*100),margin:margin/groups.length,count:groups.length};
 }
-const api={keys,chars,plate,isDemo,shown,validate,register,reconcile,demo,csv,bounds,shape,recognize};
+function reviewQueue(items,now,hours){
+ if(!Number.isInteger(hours)||hours<1||hours>48)throw Error("Choose a review window from 1 to 48 hours.");
+ const data=reconcile(items,now,hours*3600000);
+ const flagged=[...data.parked.values()].filter(e=>now-e.time>=hours*3600000).sort((a,b)=>a.time-b.time);
+ return {...data,flagged};
+}
+const api={reviewQueue,keys,chars,plate,isDemo,shown,validate,register,reconcile,demo,csv,bounds,shape,recognize};
 if(typeof module==="object"&&module.exports)module.exports=api;else g.PlateLog=api;
-})(globalThis);</script><script>(()=>{
+})(globalThis);
+</script><script>(()=>{
 "use strict";
 const P=PlateLog,$=id=>document.getElementById(id), key="platelog.demo.v1";
 const mk=(t,s,c)=>{const x=document.createElement(t);if(s!=null)x.textContent=s;if(c)x.className=c;return x;};
@@ -176,22 +208,26 @@ function grid(headers,rows){
  t.append(thead,body);wrap.append(t);return wrap;
 }
 function render(){
- const now=Date.now(), result=P.reconcile(items,now), filter=P.plate($("filter").value);
+ const now=Date.now(), result=P.reviewQueue(items,now,Number($("limit").value)), filter=P.plate($("filter").value);
  const matches=p=>p.includes(filter);
+ $("queueStatus").textContent=result.flagged.length+" open stays at or above the review window";
  $("kpis").replaceChildren();
  for(const [l,v] of [["Currently logged inside",result.parked.size],["Completed visits",result.sessions.length],["Median completed stay",duration(result.median)],["Exceptions to review",result.exceptions.length]]){
   const el=mk("div",null,"kpi");el.append(mk("b",v),mk("span",l));$("kpis").append(el);
  }
- $("tabs").replaceChildren();for(const label of ["Recent events","Inside now","Completed visits"]){
+ $("tabs").replaceChildren();for(const label of ["Recent events","Inside now","Completed visits","Review stays"]){
   const b=mk("button",label);b.type="button";b.setAttribute("aria-pressed",String(which===label));b.onclick=()=>{which=label;render();};$("tabs").append(b);
  }
- let table;if(which==="Inside now")table=grid(["Plate","Entry gate","Time inside"],[...result.parked.values()].filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60_000)]));
+ let table;if(which==="Review stays")table=grid(["Plate","Gate","Open for"],result.flagged.filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60000)]));
+ else if(which==="Inside now")table=grid(["Plate","Entry gate","Time inside"],[...result.parked.values()].filter(e=>matches(e.plate)).map(e=>[P.shown(e.plate),e.gate,duration((now-e.time)/60_000)]));
  else if(which==="Completed visits")table=grid(["Plate","Entry","Exit","Stay"],result.sessions.filter(e=>matches(e.plate)).slice(-12).reverse().map(e=>[P.shown(e.plate),human(e.entry.time),human(e.exit.time),duration(e.mins)]));
  else table=grid(["Plate","Event","Checkpoint","Time"],[...items].sort((a,b)=>b.time-a.time).filter(e=>matches(e.plate)).slice(0,12).map(e=>[P.shown(e.plate),e.direction==="ENTRY"?"Entry":"Exit",e.gate,human(e.time)]));
  $("body").replaceChildren(table);
  const issues=result.exceptions.filter(e=>matches(e.plate)).slice(-9).reverse();
  $("issues").replaceChildren(...(issues.length?issues.map(e=>{const box=mk("article",null,"issue");box.append(mk("h3",e.type),mk("p",P.shown(e.plate)+" · "+e.gate,"id fine"),mk("p",e.details,"muted fine"));return box;}):[mk("p","No matching exceptions.","empty")]));
 }
+$("limit").onchange=render;
+$("queueLink").onclick=()=>{which="Review stays";$("filter").value="";render();$("filter").focus()};
 $("clean").onclick=()=>sample(false);$("difficult").onclick=()=>{sample(true);say("ocr","Glare sample loaded. Try Read plate and see how it handles missing characters.");};
 $("read").onclick=read;$("photo").onchange=e=>loadPhoto(e.target.files?.[0]);$("filter").oninput=render;
 for(const id of ["side","top","bottom"])$(id).oninput=()=>{clearGuess();paint();};
@@ -203,4 +239,5 @@ $("add").onsubmit=e=>{e.preventDefault();try{
 $("csv").onclick=()=>{const url=URL.createObjectURL(new Blob([P.csv(items)],{type:"text/csv"}));const a=mk("a");a.href=url;a.download="platelog-demo.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1700);};
 $("reset").onclick=()=>{if(!window.confirm("Replace this browser’s event log with fictional demo records?"))return;try{save(P.demo());$("filter").value="";which="Recent events";sample(false);say("post","Fictional demo restored.");render();}catch(e){say("post",e.message,true);}};
 sample(false);render();
-})();</script></body></html>
+})();
+</script></body></html>

@@ -13,3 +13,12 @@ T("seed counts are coherent",()=>{const r=P.reconcile(P.demo(time),time);a.equal
 T("export includes ISO time and provenance, no image column",()=>{const s=P.csv([P.validate(event("ENTRY"))]);a.match(s,/observed_at,read_method/);a.ok(s.includes(new Date(time).toISOString()));a.ok(!s.includes("image"));});
 T("empty mask yields no guess",()=>a.equal(P.recognize(new Uint8Array(100*30),100,30,{}).text,""));
 T("partial mask yields no guess",()=>{const m=new Uint8Array(100*30);for(let y=3;y<28;y++)for(let x=3;x<14;x++)m[y*100+x]=1;a.equal(P.recognize(m,100,30,{}).count,1);});
+
+
+T("review window includes exact threshold and excludes completed stays",()=>{
+ const entries=[event("ENTRY")];
+ a.equal(P.reviewQueue(entries,time+3600000,1).flagged.length,1);
+ a.equal(P.reviewQueue(entries,time+3599999,1).flagged.length,0);
+ a.equal(P.reviewQueue([...entries,event("EXIT",500000)],time+3600000,1).flagged.length,0);
+ a.throws(()=>P.reviewQueue(entries,time,0));
+});

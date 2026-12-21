@@ -1,5 +1,13 @@
 # PlateLog · Parking Checkpoint Desk
 
+<!-- release -->
+**Review long parking stays.** Use fictional plates to test a checkpoint log. A configurable review window surfaces unresolved stays, with the oldest first.
+
+![PlateLog · Review long parking stays](docs/workspace.jpg)
+
+**Try it locally**  
+Read the clear sample and review its suggested characters. Change the review window, open Review stays and compare the open visits with completed stays. All records use fictional ZZ plates.
+
 PlateLog is a private, browser-based prototype for authorized parking or fleet checkpoints. It reads a high-contrast, cropped one-row plate image, proposes characters for operator review, and records a confirmed entry or exit. **The demo accepts only fictional `ZZ` plates. It does not locate vehicles in real time, identify owners, transmit images, or ingest camera feeds.**
 
 ![Checkpoint workflow from capture to operator confirmation and reconciliation](docs/workflow.svg)
