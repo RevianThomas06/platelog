@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gate desk · PlateLog</title>
+    <meta name="theme-color" content="#111928" />
+    <style>
+      /* desk.css */
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#deskTitle">Skip to workspace</a>
+    <div class="app">
+      <aside>
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#c1f571" />
+            <g
+              stroke="#14251c"
+              stroke-width="2.4"
+              fill="none"
+              stroke-linecap="round"
+            >
+              <path d="M8 14V9H14M22 9H28V14M8 22V27H14M22 27H28V22" />
+              <path d="M12 19H24M12 16H19" />
+            </g></svg
+          >PlateLog
+        </div>
+        <div class="group">Workspace</div>
+        <nav aria-label="Workspace">
+          <button data-panel="desk" data-title="Gate desk" aria-current="page">
+            <i data-i="desk"></i>Gate desk
+          </button>
+          <button data-panel="visits" data-title="Visit log">
+            <i data-i="log"></i>Visit log
+          </button>
+          <button data-panel="review" data-title="Review queue">
+            <i data-i="flag"></i>Review<span id="count"></span>
+          </button>
+        </nav>
+        <div class="sideActions">
+          <div class="group">Data</div>
+          <button id="csv"><i data-i="export"></i>Export CSV</button>
+          <button id="reset"><i data-i="reset"></i>Reset demo</button>
+        </div>
+        <div class="privacy">
+          <i data-i="lock"></i>
+          <div>
+            <b id="store">Browser storage</b><span>Fictional plates only</span>
+          </div>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <div class="eyebrow">
+              Parking operations <span>/</span> <b id="crumb">Gate desk</b>
+            </div>
+            <h1 tabindex="-1" id="deskTitle">Gate desk</h1>
+          </div>
+          <div class="date">
+            <i data-i="calendar"></i><time id="date"></time><span>Demo</span>
+          </div>
+        </header>
+        <div id="kpis"></div>
+        <section id="desk" class="columns">
+          <div class="card capture">
+            <div class="heading">
+              <h2>Plate capture</h2>
+              <button id="upload"><i data-i="upload"></i>Upload image</button
+              ><input
+                id="photo"
+                hidden
+                type="file"
+                accept="image/*"
+                capture="environment"
+              />
+            </div>
+            <div class="reader">
+              <div class="readerInfo">
+                <span id="feed">Clear sample</span><span>01 / OCR</span>
+              </div>
+              <div class="lens">
+                <canvas
+                  id="image"
+                  width="720"
+                  height="210"
+                  aria-label="Current test image with crop boundary"
+                ></canvas>
+              </div>
+              <div class="samples">
+                <button type="button" id="clean" aria-pressed="true">
+                  Clear sample</button
+                ><button type="button" id="difficult" aria-pressed="false">
+                  Glare sample
+                </button>
+              </div>
+            </div>
+            <details id="crop">
+              <summary>Adjust crop</summary>
+              <div class="sliders">
+                <label
+                  >Side margins<input
+                    type="range"
+                    id="side"
+                    min="0"
+                    max="30"
+                    value="5"
+                /></label>
+                <label
+                  >Top<input type="range" id="top" min="0" max="70" value="22"
+                /></label>
+                <label
+                  >Bottom<input
+                    type="range"
+                    id="bottom"
+                    min="0"
+                    max="70"
+                    value="22"
+                /></label>
+              </div>
+            </details>
+            <button type="button" class="primary dark" id="read">
+              <i data-i="scan"></i>Read plate
+            </button>
+            <p id="ocr" role="status"></p>
+            <form id="add">
+              <label
+                >Confirmed plate<input
+                  id="plate"
+                  required
+                  maxlength="16"
+                  placeholder="ZZ 00 AA 1234"
+                  autocapitalize="characters"
+                  autocomplete="off"
+                  spellcheck="false"
+              /></label>
+              <div class="two">
+                <label
+                  >Checkpoint<select id="gate">
+                    <option>North Gate</option>
+                    <option>South Gate</option>
+                  </select></label
+                >
+                <label
+                  >Direction<select id="direction">
+                    <option value="ENTRY">Entry</option>
+                    <option value="EXIT">Exit</option>
+                  </select></label
+                >
+              </div>
+              <button type="submit" class="primary">
+                <i data-i="plus"></i>Confirm and log event
+              </button>
+              <div role="status" id="post"></div>
+            </form>
+          </div>
+          <div class="right">
+            <section class="card">
+              <div class="heading">
+                <h2>Recent activity</h2>
+                <button class="link" id="viewAll">
+                  Visit log <i data-i="arrow"></i>
+                </button>
+              </div>
+              <div id="activity"></div>
+            </section>
+            <section class="card">
+              <div class="heading">
+                <h2>Needs review</h2>
+                <button class="link" id="queueLink">
+                  Open review <i data-i="arrow"></i>
+                </button>
+              </div>
+              <div id="alerts"></div>
+            </section>
+          </div>
+        </section>
+        <section id="visits" class="card" hidden>
+          <div class="heading">
+            <h2>Gate records</h2>
+            <span class="note" id="total" role="status"></span>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><i data-i="search"></i
+              ><input
+                type="search"
+                id="filter"
+                aria-label="Search by plate"
+                placeholder="Search by plate"
+                autocomplete="off"
+            /></label>
+            <label class="location"
+              >Gate<select id="gateFilter">
+                <option value="">All gates</option>
+                <option>North Gate</option>
+                <option>South Gate</option>
+              </select></label
+            >
+          </div>
+          <div id="tabs" role="group" aria-label="Visit status"></div>
+          <div id="body"></div>
+          <div class="pagination">
+            <span id="page"></span>
+            <div>
+              <button id="prev">Previous</button>
+              <button id="next">Next</button>
+            </div>
+          </div>
+        </section>
+        <section id="review" hidden>
+          <div class="card">
+            <div class="heading">
+              <h2>Review window</h2>
+              <label class="location"
+                >Open for<select id="limit">
+                  <option value="1">1 hour</option>
+                  <option value="4">4 hours</option>
+                  <option value="6" selected>6 hours</option>
+                  <option value="12">12 hours</option>
+                  <option value="24">24 hours</option>
+                </select></label
+              >
+            </div>
+            <p id="queueStatus" role="status"></p>
+            <div id="age"></div>
+          </div>
+          <div class="card">
+            <div class="heading">
+              <h2>Exceptions</h2>
+              <span class="note">Select a plate to inspect its history</span>
+            </div>
+            <div id="issues"></div>
+          </div>
+        </section>
+        <footer>
+          <span>Local demo · Only fictional ZZ plates are accepted.</span
+          ><span>Images stay in memory and are never exported.</span>
+        </footer>
+      </main>
+    </div>
+    <script>
+      /* engine.cjs */
+    </script>
+    <script>
+      /* ui.js */
+    </script>
+  </body>
+</html>

@@ -1,12 +1,18 @@
 # PlateLog · Parking Checkpoint Desk
 
-<!-- release -->
-**Review long parking stays.** Use fictional plates to test a checkpoint log. A configurable review window surfaces unresolved stays, with the oldest first.
+The gate desk reads a fictional plate and asks an operator to confirm the characters. The visit log pairs entries with exits, and the review queue collects events that need a closer look.
 
-![PlateLog · Review long parking stays](docs/workspace.jpg)
+![The Gate desk with a clear test plate, a suggested reading and recent activity](docs/workspace.jpg)
 
-**Try it locally**  
-Read the clear sample and review its suggested characters. Change the review window, open Review stays and compare the open visits with completed stays. All records use fictional ZZ plates.
+| Visit log | Review queue | Manual check |
+| --- | --- | --- |
+| [![Filtered visit log](docs/visits.jpg)](docs/visits.jpg) | [![Oldest open visits and exceptions](docs/review.jpg)](docs/review.jpg) | [![Glare sample rejected by the reader](docs/manual.jpg)](docs/manual.jpg) |
+
+## Walk through the workspace
+
+- **Gate desk** uses two fictional samples to show how image quality changes a reading. The editable field separates the suggestion from the confirmed event. A local image stays in browser memory.
+- **Visit log** searches the full history by plate and gate. A visit between two checkpoints matches either gate. Switch between events, vehicles inside, completed visits and stays that have reached the selected threshold. Tables become labeled records on a phone.
+- **Review** groups open stays and exceptions. Set the threshold from one to 24 hours using the presets, then select History to inspect a plate. A long visit calls for a check. It never triggers an automatic exit.
 
 PlateLog is a private, browser-based prototype for authorized parking or fleet checkpoints. It reads a high-contrast, cropped one-row plate image, proposes characters for operator review, and records a confirmed entry or exit. **The demo accepts only fictional `ZZ` plates. It does not locate vehicles in real time, identify owners, transmit images, or ingest camera feeds.**
 
@@ -27,6 +33,16 @@ PlateLog is a private, browser-based prototype for authorized parking or fleet c
 The HTML bundles a pure JavaScript engine and browser UI. Image pixels are processed in memory. An Otsu-style threshold separates text and background; the reader splits the image by vertical pixel density and compares normalized glyphs with canvas-generated templates. The displayed shape-match percentage is **not** calibrated OCR confidence. A shape-score and ambiguity threshold trigger review, and every suggestion requires explicit confirmation before logging.
 
 Each event stores a fictional normalized plate, checkpoint, direction, time, and read method (OCR accepted or manual). A deterministic replay matches each exit to the previous open entry, calculates dwell, and identifies repeated entries, unmatched exits and long stays. A long stay never creates an artificial exit. The browser stores confirmed event metadata only, and images are not retained.
+
+## Development
+
+Edit `desk.html`, `desk.css`, `ui.js` or `engine.cjs`. Rebuild and check the self-contained distribution with Node.js.
+
+```sh
+node build.cjs
+node build.cjs --check
+node --test engine.test.cjs
+```
 
 ## Setup and tests
 
