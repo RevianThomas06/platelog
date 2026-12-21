@@ -1,12 +1,17 @@
-# PlateLog · Parking Checkpoint Desk
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-on-dark.svg"><img src="docs/logo-on-light.svg" alt="" width="34" height="34" align="absmiddle"></picture> PlateLog · Parking Checkpoint Desk
 
 The gate desk reads a fictional plate and asks an operator to confirm the characters. The visit log pairs entries with exits, and the review queue collects events that need a closer look.
 
-![The Gate desk with a clear test plate, a suggested reading and recent activity](docs/workspace.jpg)
+[Read the full case study](docs/case-study.md) · [Gate desk](docs/workspace.jpg) · [Visit log](docs/visits.jpg) · [Review queue](docs/review.jpg) · [Glare sample](docs/manual.jpg)
 
-| Visit log | Review queue | Manual check |
+[![Gate desk](docs/workspace.jpg)](docs/workspace.jpg)
+
+The clear sample produces a suggested plate. The operator checks the characters against the image, chooses the gate and confirms entry or exit.
+
+| Visit log | Review queue | Glare sample |
 | --- | --- | --- |
-| [![Filtered visit log](docs/visits.jpg)](docs/visits.jpg) | [![Oldest open visits and exceptions](docs/review.jpg)](docs/review.jpg) | [![Glare sample rejected by the reader](docs/manual.jpg)](docs/manual.jpg) |
+| [![Visit log](docs/visits.jpg)](docs/visits.jpg) | [![Review queue](docs/review.jpg)](docs/review.jpg) | [![Glare sample](docs/manual.jpg)](docs/manual.jpg) |
+| The newly confirmed entry appears at the top of the event history. The source column distinguishes an accepted reading from a manually entered plate. | The one-hour window flags an eight-hour stay. The second issue is an exit with no matching entry. History opens the relevant plate in the visit log. | Obscured characters prevent a reliable reading. The proposed value clears, leaving the operator to adjust the crop, retake the image or enter a verified plate. |
 
 ## Walk through the workspace
 
